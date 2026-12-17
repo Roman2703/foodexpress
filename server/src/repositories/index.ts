@@ -1,4 +1,4 @@
-import type BetterSqlite3 from 'better-sqlite3';
+import type { SqliteConnection } from '../config/Database';
 import { Dish, Order, OrderItem, OrderStatus, Restaurant, User } from '../domain/types';
 
 /**
@@ -6,7 +6,7 @@ import { Dish, Order, OrderItem, OrderStatus, Restaurant, User } from '../domain
  * Ізолюють SQL від бізнес-логіки; сервіси залежать від цих класів,
  * а не від драйвера БД (DIP).
  */
-type DB = BetterSqlite3.Database;
+type DB = SqliteConnection;
 
 export class UserRepository {
   constructor(private db: DB) {}

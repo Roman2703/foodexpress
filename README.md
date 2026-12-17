@@ -17,7 +17,7 @@
 
 ## Технології
 
-- **Backend:** Node.js 20+, TypeScript, Express 5, SQLite (better-sqlite3), JWT, bcryptjs
+- **Backend:** Node.js 22.5+ (рекомендовано 24 LTS), TypeScript, Express 5, SQLite (вбудований модуль `node:sqlite`, без компіляції), JWT, bcryptjs
 - **Frontend:** React 19, React Router 7, Vite, TypeScript, чистий CSS
 - **Тести:** вбудований `node:test` (запуск через `tsx`)
 
@@ -42,12 +42,12 @@
 ## Запуск
 
 ### 1. Встановіть інструменти
-- [Node.js](https://nodejs.org/) версії 20 або новішої (LTS). Перевірка: `node -v`
+- [Node.js](https://nodejs.org/) версії 22.5 або новішої (рекомендовано 24 LTS). Перевірка: `node -v`
 - [Git](https://git-scm.com/) (для клонування)
 
 ### 2. Отримайте код
 ```bash
-git clone <посилання-на-цей-репозиторій>
+git clone https://github.com/Roman2703/foodexpress.git
 cd foodexpress
 ```
 
@@ -104,7 +104,7 @@ npm run build   # перевірка типів і компіляція TypeScri
 foodexpress/
 ├── server/
 │   ├── src/
-│   │   ├── config/Database.ts        # Singleton-підключення до SQLite
+│   │   ├── config/Database.ts        # Singleton-підключення до SQLite (node:sqlite)
 │   │   ├── db/schema.sql, seed.ts    # схема БД і демо-дані
 │   │   ├── domain/types.ts           # доменні типи
 │   │   ├── patterns/                 # GoF-патерни
@@ -139,3 +139,5 @@ foodexpress/
 | GET | `/api/orders/:id/tracking`, `/stream` | Маршрут кур'єра, SSE-статуси |
 | GET/POST | `/api/me/*` | Профіль, лояльність, улюблені, сповіщення |
 | * | `/api/admin/*` | Адмін-панель (лише роль ADMIN) |
+
+> Під час запуску Node.js може вивести `ExperimentalWarning: SQLite is an experimental feature` — це лише попередження про вбудований модуль, на роботу воно не впливає.
